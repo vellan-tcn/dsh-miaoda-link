@@ -30,20 +30,21 @@ Build detection: `node_modules/vite/bin/vite.js` → `vite build`; `node_modules
 
 ## Install
 
-Two steps, because the upstream is a peer dependency:
-
-1. Install `dsh-miaoda` (npm package `dsh-miaoda`) and confirm its row activates — its seven tools (`miaoda_status`, `miaoda_publish`, …) should be available.
-2. Install this bundle:
+One package, one install:
 
 ```
 plugin_manager → install_bundle → file:D:/path/to/miaoda-link
 ```
 
-or **Plugins → Add plugin** with the local directory. Use `file:` rather than `link:`: `link:` does not install a package's own dependencies into the profile.
+or **Plugins → Add plugin** with the local directory.
 
-The bundle's patch inserts one row (`miaoda-link`); it never touches the upstream row. Keeping them separate means either can be upgraded without the other, and a broken upstream install cannot take these checks down with it.
+The bundle's patch inserts two rows — upstream `miaoda` and `miaoda-link` — and `dsh-miaoda` is a real dependency, so the upstream's seven tools, its `miaoda` skill, the sidebar workbench and the local preview all come along. One install gives you the whole set.
 
-> `dsh-miaoda` is declared as a peer at `>=0.3.17`. A newer 0.3.x works: this package imports nothing from upstream internals and resolves `miaoda_publish` at call time through `ctx.tools.get`.
+> Use `file:` rather than `link:`: `link:` does not install a package's own dependencies into the profile, so `dsh-miaoda` would be missing and the loader would report `Cannot find package 'dsh-miaoda'`.
+
+> If your profile already mounts `dsh-miaoda` on its own, disable that row first: two rows with the same `id` in one composition is a loader error.
+
+`dsh-miaoda` is pinned to `^0.3.17`, so reinstalling picks up newer 0.3.x releases. This package imports nothing from upstream internals and resolves `miaoda_publish` at call time through `ctx.tools.get`, so upstream point releases cannot break the checks.
 
 ## Configuration
 

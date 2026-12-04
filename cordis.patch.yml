@@ -1,13 +1,18 @@
 # Bundle layer contributed by dsh-miaoda-link.
 #
-# It inserts exactly one row: this plugin. The upstream `dsh-miaoda` plugin is
-# a peer dependency and is installed on its own, so the two upgrade
-# independently and neither can break the other's activation.
+# Two rows, so one install gives you the whole set:
+#   1. miaoda      — the upstream dsh-miaoda plugin (dev server, publish,
+#                    pull, workbench). Installed as a dependency, so its
+#                    tools and skill come along unchanged.
+#   2. miaoda-link — this package: the release guardrails on top of it.
 #
-# Install order:
-#   1. install dsh-miaoda (npm: `dsh-miaoda`) and confirm its row activates
-#   2. install this bundle; it adds the release guardrails on top
+# If the profile already mounts dsh-miaoda on its own, disable that row
+# instead of keeping two copies — duplicate `id`s in one composition are a
+# loader error.
 - insert:
+    - id: miaoda
+      name: dsh-miaoda
+
     - id: miaoda-link
       name: dsh-miaoda-link
       config:

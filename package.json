@@ -48,16 +48,15 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/schemastery": ">=3.18.5",
-    "dsh-miaoda": ">=0.3.17"
+    "@deepseek-ai/schemastery": ">=3.18.5"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/schemastery": {
       "optional": true
-    },
-    "dsh-miaoda": {
-      "optional": true
     }
+  },
+  "dependencies": {
+    "dsh-miaoda": "^0.3.17"
   },
   "publishConfig": {
     "access": "public"

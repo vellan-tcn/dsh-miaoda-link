@@ -54,16 +54,13 @@
 
 ## 与 dsh-miaoda 的关系
 
-本插件**不包含**上游，`dsh-miaoda` 是 peer 依赖，需要单独安装。两者独立升级，互不牵连。
+本插件的 `cordis.patch.yml` 同时插入两行：上游 `miaoda` 和本插件 `miaoda-link`。所以**装一个包等于装两个**，dsh-miaoda 的 7 个工具、`miaoda` 技能、侧边栏工作台、本地预览都照常可用。
 
-安装顺序：
+`dsh-miaoda` 作为依赖声明为 `^0.3.17`，重装或升级插件时会带上上游的新 0.3.x 版本。本插件不 import 上游的任何内部模块，只在运行时通过 `ctx.tools.get('miaoda_publish')` 取工具，所以上游的小版本变化不会弄坏这里的检查。
 
-1. 先装 `dsh-miaoda`（npm 包名 `dsh-miaoda`），确认它的行正常激活（`miaoda_status` 等 7 个工具可用）
-2. 再装本插件，它会在此之上加两个工具
+> 如果 profile 里已经单独挂了 `dsh-miaoda`，请停用那一行再装本插件——同一个 composition 里两行同 `id` 是加载器错误。
 
-本插件的 `cordis.patch.yml` 只插入一行（`miaoda-link`），不碰上游的行。
-
-> `dsh-miaoda` 声明为 `peerDependencies: >=0.3.17`。profile 里装了更新的 0.3.x 也能正常工作，因为本插件不 import 上游的任何内部模块，只在运行时通过 `ctx.tools.get('miaoda_publish')` 取工具。
+> 安装时用 `file:` 协议而不是 `link:`：`link:` 不会安装被链接包自身的依赖，`dsh-miaoda` 进不了 profile，加载器会报 `Cannot find package 'dsh-miaoda'`。
 
 ## 已知边界
 
