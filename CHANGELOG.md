@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- 发布记录改走**妙搭 OpenAPI 直连**，复用 CodeM 已登录的用户 token（`~/.codem/config.json`），不再需要 `lark-cli` 的设备码授权。`lark-cli` 保留为回退通道。
+- 新增 `lib/auth.js`：读取 CodeM token，解出 JWT 的 `exp` 判断是否过期，过期时给出「打开 CodeM 续期」而不是让人重新扫码。
+- 新增 `lib/openapi.js`：`+release-list` / `+release-get` 的直连实现，token 失效与网关错误分别给出可操作的提示。
+- 校验优先用 OpenAPI；只有环境性缺失（没装 CodeM、没有 token 文件）才回退 `lark-cli`，token 过期不会被静默换通道。
+
 ## 0.1.0
 
 首个版本。

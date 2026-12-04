@@ -28,6 +28,16 @@ Publishing is **not reimplemented**: `miaoda_release` resolves the upstream `mia
 
 Build detection: `node_modules/vite/bin/vite.js` → `vite build`; `node_modules/typescript/bin/tsc` plus `tsconfig.node.json` → `tsc -p tsconfig.node.json`; neither (an `html` app) → no build, not an error. Override with `build.commands`.
 
+## Authentication: it reuses CodeM's login
+
+Reading a release needs a Feishu user token. This plugin calls the **Miaoda OpenAPI directly** with the token CodeM already holds (`~/.codem/config.json`, `auth.oauth.userAccessToken`), so there is no second device-code login.
+
+That matters here: `lark-cli` keeps its own user token, and re-authorising it needs a device-code flow this account cannot complete. CodeM's token belongs to a different app but carries the same `spark:app:*` scopes and works against the Miaoda API, so nothing new has to be authorised.
+
+The only requirement is a logged-in CodeM. Its token lasts two hours and the CodeM daemon refreshes it in place; if it ever lapses, opening CodeM fixes it without scanning anything.
+
+`lark-cli` stays as a fallback transport for machines without CodeM.
+
 ## Install
 
 One package, one install:

@@ -1,6 +1,6 @@
 {
   "name": "dsh-miaoda-link",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "description": "Miaoda release guardrails for DeepSeek Harness: local build preflight before publishing, and commit_id verification after it, on top of dsh-miaoda.",
   "icon": "assets/icon.svg",

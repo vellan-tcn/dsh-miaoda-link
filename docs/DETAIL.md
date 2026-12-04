@@ -52,6 +52,16 @@
 
 全部有默认值，装完即可用。
 
+## 授权：复用 CodeM 的登录，不用另外扫码
+
+`miaoda_verify` 和 `miaoda_release` 的校验步骤需要读取妙搭的发布记录。它们**直接调用妙搭 OpenAPI**，用的是 CodeM 已经持有的用户 token（`~/.codem/config.json` 的 `auth.oauth.userAccessToken`）。
+
+这样做的原因：`lark-cli` 自己那份用户 token 是独立存储的，一旦失效就要走设备码登录，而这个账号走不通（需要集团审批）。CodeM 的 token 属于另一个应用，但同样带 `spark:app:*` 权限，可以直接查妙搭的 release，因此完全不需要新的授权动作。
+
+**你唯一要做的事**：CodeM 保持登录状态。token 有效期 2 小时，CodeM 在后台自动续期；万一过期了，打开一下 CodeM 即可，不需要扫码。
+
+`lark-cli` 仍然作为回退通道保留：如果机器上没有 CodeM，会尝试用 `lark-cli` 查发布记录。
+
 ## 与 dsh-miaoda 的关系
 
 本插件的 `cordis.patch.yml` 同时插入两行：上游 `miaoda` 和本插件 `miaoda-link`。所以**装一个包等于装两个**，dsh-miaoda 的 7 个工具、`miaoda` 技能、侧边栏工作台、本地预览都照常可用。
