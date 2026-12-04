@@ -1,0 +1,75 @@
+{
+  "name": "dsh-miaoda-link",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Miaoda release guardrails for DeepSeek Harness: local build preflight before publishing, and commit_id verification after it, on top of dsh-miaoda.",
+  "icon": "assets/icon.svg",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "assets",
+    "test",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "miaoda",
+    "妙搭",
+    "feishu",
+    "lark",
+    "publish",
+    "preflight"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.5",
+    "dsh-miaoda": ">=0.3.17"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    },
+    "dsh-miaoda": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "author": "vellan-tcn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vellan-tcn/dsh-miaoda-link.git"
+  },
+  "homepage": "https://github.com/vellan-tcn/dsh-miaoda-link#readme",
+  "bugs": {
+    "url": "https://github.com/vellan-tcn/dsh-miaoda-link/issues"
+  }
+}

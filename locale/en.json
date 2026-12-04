@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Miaoda release guardrails",
+    "description": "Adds a local build preflight and a commit_id check to Miaoda publishing, so a broken build fails locally instead of in the cloud and a release built from the wrong commit is reported as a fake green.",
+    "detail": "docs/DETAIL.md"
+  }
+}
